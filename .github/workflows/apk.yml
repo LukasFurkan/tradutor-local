@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: unzip -o '*.zip'
+      - run: sed -i '/^import com.google.mlkit.nl.translate/i import com.google.mlkit.common.model.DownloadConditions' TradutorTela/app/src/main/java/br/com/tradutortela/MainActivity.kt
       - run: gradle assembleDebug --no-daemon
         working-directory: TradutorTela
       - uses: actions/upload-artifact@v4
